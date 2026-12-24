@@ -6,8 +6,19 @@
     <title>全息画廊</title>
     <script type="module" crossorigin src="./assets/index-Lq0UHJon.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-KetgwyAq.css">
+    <style>
+      /* 出处：打包好的脚本里没写，放在页面外壳上，两个页面都看得到。
+         层级 20：盖在漩涡上面，压在作品详情（100）下面；只有链接接点击，其余照样能点画 */
+      .credits { position: fixed; z-index: 20; left: 32px; bottom: 15px; padding: 4px 10px; background: #fff; color: #333; font: 12px/1.7 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; pointer-events: none; }
+      .credits a { color: #000; text-decoration: underline; text-underline-offset: 3px; pointer-events: auto; }
+      @media (max-width: 1100px) {
+        .credits { left: 0; right: 0; bottom: 0; text-align: center; }
+        body:has(canvas) .credits { left: 16px; right: 16px; bottom: 46px; } /* 画廊页：让开底部那行版权 */
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <footer class="credits" lang="zh-CN">漩涡效果改自 Codrops 示例 <a href="https://github.com/J0SUKE/vortex-gallery" target="_blank" rel="noopener">Vortex Gallery&nbsp;↗</a>，作者 <a href="https://tympanus.net/codrops/hub/author/jeanmazouni/" target="_blank" rel="noopener">Chakib&nbsp;Mazouni&nbsp;↗</a> · <a href="./THIRD_PARTY_NOTICES.txt" target="_blank">开源声明</a></footer>
   </body>
 </html>
